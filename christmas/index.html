@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101323">
+    <title>دعوة سرية ❤️</title>
+    <style>
+        :root {
+            --gold: #e8c98d;
+            --cream: #fff5e5;
+            --muted: #c7c5d2;
+            --pink: #ff79b8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Tahoma, Arial, sans-serif;
+            color: var(--cream);
+            background: radial-gradient(ellipse at 50% 0%, #34304b, #171a2d 45%, #0b0d18)
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image: radial-gradient(2px 2px at 20% 30%, #fff8 50%, transparent 60%), radial-gradient(1px 1px at 70% 18%, #fff9 50%, transparent 60%), radial-gradient(2px 2px at 82% 66%, #fff7 50%, transparent 60%);
+            background-size: 230px 210px
+        }
+
+        .wrap {
+            width: min(92%, 620px);
+            margin: auto;
+            padding: 30px 0 48px;
+            position: relative;
+            z-index: 1
+        }
+
+        .card {
+            border: 1px solid #e8c98d44;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .035));
+            backdrop-filter: blur(12px);
+            border-radius: 26px;
+            padding: clamp(20px, 5vw, 36px);
+            box-shadow: 0 22px 80px #0006;
+            text-align: center
+        }
+
+        .eyebrow {
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: bold
+        }
+
+        .heart {
+            font-size: 36px;
+            margin: 12px 0
+        }
+
+        .title {
+            font-size: clamp(27px, 7vw, 42px);
+            line-height: 1.45;
+            margin: 10px 0;
+            color: var(--gold)
+        }
+
+        .sub {
+            color: var(--muted);
+            line-height: 2;
+            font-size: 15px
+        }
+
+        input[type=password] {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #e8c98d66;
+            border-radius: 13px;
+            background: #111526;
+            color: white;
+            text-align: center;
+            font-size: 17px;
+            margin: 15px 0 10px
+        }
+
+        button {
+            border: 0;
+            border-radius: 13px;
+            padding: 14px 20px;
+            background: linear-gradient(110deg, #f2dcae, #c99d5c);
+            color: #241b18;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer
+        }
+
+        button.full {
+            width: 100%
+        }
+
+        .error {
+            min-height: 22px;
+            color: #ffaaaa;
+            font-size: 13px;
+            margin-top: 8px
+        }
+
+        #invitation {
+            display: none;
+            margin-top: 18px
+        }
+
+        .photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 18px;
+            background: #34334a;
+            border: 1px solid #e8c98d66;
+            margin: 18px auto
+        }
+
+        .message {
+            font-size: 17px;
+            line-height: 2.25;
+            color: #fff4e4;
+            white-space: pre-line;
+            text-align: right
+        }
+
+        .details {
+            margin-top: 22px;
+            padding: 20px;
+            border: 1px solid #e8c98d55;
+            border-radius: 18px;
+            background: #0d102077;
+            text-align: right;
+            line-height: 2.2
+        }
+
+        .details strong {
+            color: var(--gold)
+        }
+
+        .footer {
+            color: #aaa8b5;
+            font-size: 11px;
+            margin-top: 24px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .envelope-stage {
+            min-height: min(78svh, 720px);
+            display: grid;
+            place-items: center;
+            perspective: 1200px;
+            padding: 22px 0;
+            overflow: hidden
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: min(88vw, 390px);
+            height: 260px;
+            display: grid;
+            place-items: center;
+            transform-style: preserve-3d
+        }
+
+        .envelope-button {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            background: transparent;
+            cursor: pointer;
+            perspective: 1000px;
+            outline-offset: 8px;
+            color: transparent;
+            opacity: 0
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #d9b77c, #9b6b3d 72%, #6d4937);
+            box-shadow: 0 24px 55px #0008;
+            border: 1px solid #f7dfb0;
+            overflow: hidden
+        }
+
+        .envelope-back:before,
+        .envelope-back:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none
+        }
+
+        .envelope-back:before {
+            background: linear-gradient(145deg, transparent 49.5%, #744d39 50%, transparent 50.7%), linear-gradient(35deg, transparent 49.5%, #f0d39e 50%, transparent 50.7%)
+        }
+
+        .envelope-back:after {
+            background: linear-gradient(135deg, #f1d49d, #b78650);
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            opacity: .96
+        }
+
+        .envelope-flap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 65%;
+            background: linear-gradient(160deg, #f4d9a6, #bd8b54);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            z-index: 4;
+            backface-visibility: visible;
+            filter: drop-shadow(0 5px 4px #442b1b66);
+            transition: transform .85s cubic-bezier(.2, .75, .25, 1)
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #e7c58e, #a97848);
+            clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+            pointer-events: none
+        }
+
+        .envelope-front:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(35deg, transparent 49.5%, #f5d9a8 50%, transparent 50.8%), linear-gradient(145deg, transparent 49.5%, #805538 50%, transparent 50.8%)
+        }
+
+        .envelope-letter {
+            position: absolute;
+            z-index: 2;
+            left: 7%;
+            right: 7%;
+            bottom: 13px;
+            height: 83%;
+            border-radius: 8px;
+            background: linear-gradient(160deg, #fff8e9, #ead9bd);
+            color: #493426;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 12px;
+            box-shadow: 0 8px 20px #0003;
+            transform: translateY(0);
+            transition: transform 1s cubic-bezier(.18, .8, .25, 1), opacity .6s;
+            opacity: .96
+        }
+
+        .envelope-letter strong {
+            font-size: 19px;
+            color: #9a6b3f
+        }
+
+        .envelope-letter span {
+            font-size: 35px;
+            margin-top: 8px
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 5;
+            left: 50%;
+            top: 51%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 35% 30%, #ffdfb0, #a94d4d 70%);
+            border: 2px solid #f4d7a5;
+            box-shadow: 0 5px 14px #4a1d1d88;
+            color: #fff;
+            font-size: 26px;
+            transition: opacity .3s, transform .4s
+        }
+
+        .envelope-caption {
+            position: absolute;
+            top: calc(100% + 22px);
+            width: 100%;
+            text-align: center;
+            color: var(--gold);
+            font-size: 16px;
+            line-height: 1.9
+        }
+
+        .envelope-scene.opening .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1
+        }
+
+        .envelope-scene.opening .envelope-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.3)
+        }
+
+        .envelope-scene.opening .envelope-letter {
+            z-index: 6;
+            animation: letterFly 1.65s cubic-bezier(.2, .7, .2, 1) .35s forwards
+        }
+
+        .envelope-scene.opening .envelope-back {
+            animation: envelopeFade .7s ease 1.05s forwards
+        }
+
+        @keyframes letterFly {
+            0% {
+                transform: translateY(0) scale(.72) rotate(0);
+                opacity: 1
+            }
+
+            38% {
+                transform: translateY(-145px) scale(1.08) rotate(-3deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-115svh) scale(1.18) rotate(4deg);
+                opacity: 0
+            }
+        }
+
+        @keyframes envelopeFade {
+            to {
+                opacity: 0;
+                transform: translateY(35px) scale(.92)
+            }
+        }
+
+        #letterContent {
+            animation: letterReveal .9s ease both
+        }
+
+        @keyframes letterReveal {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .envelope-flap,
+            .envelope-letter,
+            .envelope-seal {
+                transition: none
+            }
+
+            .envelope-scene.opening .envelope-letter {
+                animation: none;
+                opacity: 0
+            }
+
+            .envelope-scene.opening .envelope-back {
+                animation: none;
+                opacity: 0
+            }
+        }
+
+        .section {
+            margin-top: 22px;
+            padding: 20px;
+            border: 1px solid #e8c98d44;
+            border-radius: 18px;
+            background: #0d102077
+        }
+
+        .section h2 {
+            color: var(--gold);
+            font-size: 20px;
+            margin: 0 0 12px
+        }
+
+        .count {
+            font-size: clamp(22px, 6vw, 32px);
+            font-weight: bold;
+            color: var(--gold);
+            direction: ltr
+        }
+
+        .count small {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: normal;
+            direction: rtl;
+            margin-top: 8px
+        }
+
+        .memory-note {
+            background: #ffffff0b;
+            border: 1px solid #ffffff18;
+            border-radius: 14px;
+            padding: 14px;
+            margin: 10px 0;
+            text-align: right
+        }
+
+        .memory-note summary {
+            color: var(--gold);
+            cursor: pointer;
+            font-weight: bold
+        }
+
+        .memory-note p {
+            line-height: 1.9;
+            color: var(--cream);
+            margin-bottom: 0
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 12px;
+            filter: sepia(.2)
+        }
+
+        .secret-heart {
+            display: inline-block;
+            font-size: 25px;
+            cursor: pointer;
+            user-select: none;
+            filter: drop-shadow(0 0 9px #ff4f9d);
+            margin: 8px
+        }
+
+        .secret {
+            color: #ffd6e8;
+            line-height: 2;
+            padding: 12px;
+            background: #ff79b811;
+            border-radius: 14px
+        }
+
+        .yes {
+            background: linear-gradient(110deg, #ffb5d5, #e8c98d);
+            width: 100%;
+            margin-top: 12px
+        }
+
+        .spark {
+            position: fixed;
+            z-index: 5;
+            pointer-events: none;
+            font-size: 22px;
+            animation: fly 1.8s ease-out forwards
+        }
+
+        @keyframes fly {
+            to {
+                transform: translate(var(--x), -100vh) rotate(540deg);
+                opacity: 0
+            }
+        }
+
+        @media(prefers-reduced-motion:no-preference) {
+            .card {
+                animation: rise .8s ease both
+            }
+
+            @keyframes rise {
+                from {
+                    opacity: 0;
+                    transform: translateY(15px)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none
+                }
+            }
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px
+        }
+
+        .album-item {
+            padding: 0;
+            border: 1px solid #e8c98d66;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #111526;
+            cursor: zoom-in;
+            display: block;
+            width: 100%
+        }
+
+        .album-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: contain;
+            background: #090b13
+        }
+
+        .album-hint {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 0
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: rgba(4, 5, 12, .94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+        .lightbox.show {
+            display: flex
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 86vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 15px 60px #0009
+        }
+
+        .lightbox button {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            font-size: 22px
+        }
+
+        @media(min-width:560px) {
+            .album-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrap">
+        <section class="card" id="lockScreen">
+            <div class="eyebrow">A PRIVATE NEW YEAR INVITATION</div>
+            <div class="heart">💌</div>
+            <h1 class="title">في حاجة حلوة مستنياكي</h1>
+            <p class="sub">بس قبل ما تشوفيها…<br>لازم تدخلي كلمة السر اللي بينا ❤️</p>
+            <form id="passwordForm"><input id="passwordInput" type="password" placeholder="اكتبي كلمة السر هنا"
+                    autocomplete="off"><button class="full" type="submit">افتحي مفاجأتك ❤️</button>
+                <div class="error" id="error"></div>
+            </form>
+            <div class="footer">صُنعت بحب… لشخص واحد بس</div>
+        </section>
+        <section class="card" id="invitation">
+            <div class="envelope-stage" id="envelopeStage">
+                <div class="envelope-scene" id="envelopeScene">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-letter"><strong>جواب ليكي وحدك</strong><span>❤️</span></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-seal">♥</div>
+                    <button class="envelope-button" id="openLetter" type="button" aria-label="افتحي الجواب"></button>
+                    <div class="envelope-caption">في جواب مخصوص ليكي…<br>دوسي على الظرف وافتحيه ❤️</div>
+                </div>
+            </div>
+            <div id="letterContent" class="hidden">
+                <div class="eyebrow">HAPPY NEW YEAR ✨</div>
+                <div class="heart">❤️</div>
+                <h1 class="title">سنة جديدة… ووجودك أحلى بداية</h1>
+
+                <p class="message" id="loveMessage">كل سنة وانت طيبة
+                    كل سنة وانت معايا
+                    كل سنة وانت حبيبتي وبنتي وامي وصاحبتي
+                    كل سنة وانت كل حياتي
+
+                    اول كريسماس يعدي علينا واحنا مع بعض عقبال كل كريسماس وانا معاكي ومليش غيرك وعقبال العمر كلو واحنا مع
+                    بعض
+
+                    بحبك اوي ❤️</p>
+                <div class="section" id="memoriesAlbum">
+                    <h2>📸 ألبوم ذكرياتنا</h2>
+                    <p class="album-hint">كل صورة وراها حكاية… دوسي على أي صورة عشان تشوفيها بحجمها الكامل ❤️</p>
+                    <div class="album-grid">
+                        <button class="album-item" type="button" data-image="memories/memory-1.jpg"
+                            aria-label="عرض الذكرى رقم 1"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (1).jpeg"
+                                alt="ذكرى من ذكرياتنا 1" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-2.jpg"
+                            aria-label="عرض الذكرى رقم 2"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (2).jpeg"
+                                alt="ذكرى من ذكرياتنا 2" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-3.jpg"
+                            aria-label="عرض الذكرى رقم 3"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (3).jpeg"
+                                alt="ذكرى من ذكرياتنا 3" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-4.jpg"
+                            aria-label="عرض الذكرى رقم 4"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (4).jpeg"
+                                alt="ذكرى من ذكرياتنا 4" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-5.jpg"
+                            aria-label="عرض الذكرى رقم 5"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (5).jpeg"
+                                alt="ذكرى من ذكرياتنا 5" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-6.jpg"
+                            aria-label="عرض الذكرى رقم 6"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM (6).jpeg"
+                                alt="ذكرى من ذكرياتنا 6" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-7.jpg"
+                            aria-label="عرض الذكرى رقم 7"><img src="WhatsApp Image 2026-12-22 at 5.57.57 PM.jpeg"
+                                alt="ذكرى من ذكرياتنا 7" loading="lazy"></button>
+                        <button class="album-item" type="button" data-image="memories/memory-8.jpg"
+                            aria-label="عرض الذكرى رقم 8"><img src="WhatsApp Image 2026-12-22 at 5.58.46 PM.jpeg"
+                                alt="ذكرى من ذكرياتنا 8" loading="lazy"></button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎵 أغنيتنا</h2>
+                    <p class="sub">دي الأغنية اللي اخترتهالك… شغّليها وخليها تكمل اللحظة ❤️</p><audio id="songPlayer"
+                        controls preload="metadata">
+                        <source src="WhatsApp Audio 2026-12-22 at 5.59.03 PM.mp4" type="audio/mp4">المتصفح لا يدعم تشغيل
+                        الصوت.
+                    </audio>
+                </div>
+                <div class="section">
+                    <h2>⏳ فاضل على معادنا</h2>
+                    <div class="count" id="countdown">--</div>
+                </div>
+                <div class="section">
+                    <h2>💌 افتحي لما...</h2>
+                    <details class="memory-note">
+                        <summary>توحشيني</summary>
+                        <p>افتكري إن في حد هنا مهما بعدت المسافات، قلبه دايمًا معاكي وبيستنى يشوفك. ❤️</p>
+                    </details>
+                    <details class="memory-note">
+                        <summary>تزعلي</summary>
+                        <p>أنا يمكن مقدرش أمنع عنك كل زعل، بس هفضل أحاول أكون سبب في ضحكتك وأمانك.</p>
+                    </details>
+                    <details class="memory-note">
+                        <summary>تحبي تبتسمي</summary>
+                        <p>ابتسمي كده… عشان ضحكتك من أحلى الحاجات اللي في دنيتي. ❤️</p>
+                    </details>
+                </div>
+                <div class="details">
+                    <div><strong>📅 المعاد:</strong> يوم الجمعة 1/1/2027</div>
+                    <div><strong>🕕 الساعة:</strong> 6 بليل</div>
+                    <div><strong>📍 المكان:</strong> المكان بتاعنا هو إحنا لينا غيره ❤️</div>
+                </div>
+                <div class="section">
+                    <h2>في قلب مستخبي ليكي</h2>
+                    <div class="secret-heart" id="secretHeart" role="button" tabindex="0"
+                        aria-label="افتحي الرسالة السرية">💗</div>
+                    <p class="sub">دوسي على القلب يمكن يكون مخبّي حاجة</p>
+                    <div id="secretMessage" class="secret hidden">وسط كل الناس وكل الأماكن، اختياري ليكي إنتِ… وكل سنة
+                        نفسي أختارك من جديد. بحبك ❤️</div>
+                </div>
+                <div class="section">
+                    <h2>نبدأ السنة سوا؟ ❤️</h2>
+                    <p class="sub">مستني أسمع إجابتك…</p><button class="yes" id="yesButton" type="button">أكيد
+                        ❤️</button>
+                    <p id="yesReply" class="secret hidden">أحلى بداية سنة هي إنك معايا ❤️ كل سنة وإنتِ حبيبتي.</p>
+                </div>
+            </div>
+            <div class="footer">With love, Youssef ❤️</div>
+        </section>
+        <div class="lightbox" id="memoryLightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+            <button type="button" id="closeLightbox" aria-label="إغلاق">×</button>
+            <img id="lightboxImage" src="" alt="ذكرى من ذكرياتنا">
+        </div>
+    </main>
+    <script>
+        const SECRET_PASSWORD = 'Rummy'; const form = document.getElementById('passwordForm'); const input = document.getElementById('passwordInput'); const error = document.getElementById('error');
+        form.addEventListener('submit', function (event) { event.preventDefault(); if (input.value === SECRET_PASSWORD) { document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('invitation').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); } else { error.textContent = 'مش هي دي كلمة السر 😉 جربي تاني.'; input.value = ''; input.focus(); } });
+        const openLetterButton = document.getElementById('openLetter');
+        openLetterButton.addEventListener('click', function (event) { event.preventDefault(); const scene = document.getElementById('envelopeScene'); const stage = document.getElementById('envelopeStage'); const content = document.getElementById('letterContent'); if (!scene || !stage || !content || scene.classList.contains('opening')) return; scene.classList.add('opening'); openLetterButton.disabled = true; openLetterButton.setAttribute('aria-label', 'الجواب بيتفتح'); window.setTimeout(() => { stage.classList.add('hidden'); content.classList.remove('hidden'); updateCountdown(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 1900); });
+        const target = new Date('2027-01-01T18:00:00+02:00').getTime(); function updateCountdown() { const el = document.getElementById('countdown'); let diff = target - Date.now(); if (diff <= 0) { el.innerHTML = 'معادنا جه ❤️<small>يلا نعيش أحلى وقت سوا</small>'; return; } const d = Math.floor(diff / 86400000); diff %= 86400000; const h = Math.floor(diff / 3600000); diff %= 3600000; const m = Math.floor(diff / 60000); const sec = Math.floor(diff % 60000 / 1000); el.innerHTML = `${d} : ${String(h).padStart(2, '0')} : ${String(m).padStart(2, '0')} : ${String(sec).padStart(2, '0')}<small>يوم : ساعة : دقيقة : ثانية</small>`; } setInterval(() => { if (!document.getElementById('letterContent').classList.contains('hidden')) updateCountdown(); }, 1000);
+        const secretHeart = document.getElementById('secretHeart'); function toggleSecret() { document.getElementById('secretMessage').classList.toggle('hidden'); } secretHeart.addEventListener('click', toggleSecret); secretHeart.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSecret(); } });
+        document.getElementById('yesButton').addEventListener('click', () => { document.getElementById('yesReply').classList.remove('hidden'); for (let i = 0; i < 34; i++) { const el = document.createElement('span'); el.className = 'spark'; el.textContent = ['❤️', '💗', '✨', '🌹'][i % 4]; el.style.left = Math.random() * 100 + 'vw'; el.style.bottom = '-30px'; el.style.setProperty('--x', (Math.random() * 220 - 110) + 'px'); document.body.appendChild(el); setTimeout(() => el.remove(), 1900); } });
+
+        const lightbox = document.getElementById('memoryLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        document.querySelectorAll('.album-item').forEach(btn => btn.addEventListener('click', () => {
+            lightboxImage.src = btn.dataset.image;
+            lightbox.classList.add('show');
+        }));
+        function closeMemoryLightbox() { lightbox.classList.remove('show'); lightboxImage.src = ''; }
+        document.getElementById('closeLightbox').addEventListener('click', closeMemoryLightbox);
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeMemoryLightbox(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMemoryLightbox(); });
+    </script>
+</body>
+
+</html>
